@@ -1,8 +1,9 @@
 <h1 align="center">DAWN Sunrays Tracker</h1>
 
 <p align="center">
-  A zero-dependency static web app that visualizes <b>Sunrays</b> &mdash; the community points of the
-  <a href="https://dawninternet.com">DAWN</a> decentralized internet network &mdash; with rank tiers, weekly winners, and a full leaderboard.
+  A zero-dependency static web app that visualizes <b>Sunrays</b>, the community points of the
+  <a href="https://dawninternet.com">DAWN</a> decentralized internet network, with rank tiers, weekly winners, and a full leaderboard.
+  <br/><b>Adopted by the official DAWN project as the community's sunray checker.</b>
 </p>
 
 <p align="center">
@@ -13,9 +14,9 @@
 
 ## What it does
 
-- **Leaderboard** &mdash; renders the full Sunrays standings from `all_sunrays.json`.
-- **Weekly winners** &mdash; highlights each week's top earners from `weekly_winners.json`.
-- **Rank tiers** &mdash; every member is placed in a named tier with its own artwork, from **Newcomer** up through **Trailblazer**, **Beacon**, **Solar Sentinel**, **Luminary**, **Architect**, **Dawn Ascendant**, and **Keeper of the Flame**.
+- **Leaderboard** renders the full Sunrays standings from `data/all_sunrays.json`.
+- **Weekly winners** highlights each week's top earners from `data/weekly_winners.json`.
+- **Rank tiers** place every member in a named tier with its own artwork, from **Newcomer** up through **Trailblazer**, **Beacon**, **Solar Sentinel**, **Luminary**, **Architect**, **Dawn Ascendant**, and **Keeper of the Flame**.
 
 Everything is client-side: no framework, no build step, no server. Update the two JSON files and the site re-renders itself.
 
@@ -31,19 +32,19 @@ npx serve .
 ## Project structure
 
 ```text
-index.html            App shell and layout
-assets/css/style.css  All styling
-assets/js/app.js      Data loading + rendering logic
-all_sunrays.json      Full leaderboard snapshot
-weekly_winners.json   Weekly winners snapshot
-*.jpg                 Tier artwork (Newcomer -> Keeper of the Flame)
+index.html                 App shell and layout
+assets/css/style.css       Styling
+assets/js/app.js           Data loading + rendering
+assets/img/                Logo, favicons, and tier artwork
+data/all_sunrays.json      Full leaderboard snapshot
+data/weekly_winners.json   Weekly winners snapshot
 ```
 
 ## Updating the data
 
-1. Replace `all_sunrays.json` with the latest snapshot.
-2. Replace `weekly_winners.json` with the current week's winners.
-3. Commit &mdash; the site needs nothing else.
+1. Replace `data/all_sunrays.json` with the latest snapshot.
+2. Replace `data/weekly_winners.json` with the current week's winners.
+3. Commit. The site needs nothing else.
 
 ## License
 

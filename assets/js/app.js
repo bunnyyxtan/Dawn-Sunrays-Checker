@@ -206,7 +206,7 @@ async function loadSunraysData() {
     console.warn('Google Sheets leaderboard fetch failed, falling back to local JSON:', sheetErr);
     // Fallback to local JSON
     try {
-      const res = await fetch(`./all_sunrays.json?ts=${Date.now()}`);
+      const res = await fetch(`./data/all_sunrays.json?ts=${Date.now()}`);
       if (!res.ok) throw new Error('Local JSON fallback also failed');
       const data = await res.json();
       const formattedData = data.map(u => ({
@@ -256,7 +256,7 @@ async function loadWeeklyData() {
     console.warn('Google Sheets weekly fetch failed, falling back to local JSON:', sheetErr);
     // Fallback to local JSON
     try {
-      const res = await fetch(`./weekly_winners.json?ts=${Date.now()}`);
+      const res = await fetch(`./data/weekly_winners.json?ts=${Date.now()}`);
       if (!res.ok) throw new Error('Local JSON fallback also failed');
       const data = await res.json();
       const dataStr = JSON.stringify(data);
@@ -299,7 +299,7 @@ function showError(elementId, message) {
 // IMAGES
 // ============================================================
 async function loadImages() {
-  const logoPath = 'logo.png';
+  const logoPath = 'assets/img/logo.png';
   const navLogo = document.getElementById('navLogo');
   const footerLogo = document.getElementById('footerLogo');
   if (navLogo) navLogo.src = logoPath;
@@ -410,7 +410,7 @@ function renderTierDistribution() {
     const holders = allUsers.filter(u => u.rays >= tier.min && u.rays <= tier.max);
     const topUsers = holders.slice(0, 3);
     // Use tier.key directly - file names have spaces
-    const imgPath = tier.key + '.jpg';
+    const imgPath = 'assets/img/' + tier.key + '.jpg';
     cardsHtml += `
       <div class="tier-card" style="border-color:${tier.color}40">
         <div class="tier-img-wrap">
@@ -436,7 +436,7 @@ function renderTierDistribution() {
   const newcomerHolders = allUsers.filter(u => u.rays >= newcomer.min && u.rays <= newcomer.max);
   document.getElementById('newcomerBanner').innerHTML = `
     <div class="newcomer-banner">
-      <img class="newcomer-img" src="Newcomer.jpg" alt="Newcomer" onerror="this.style.display='none'">
+      <img class="newcomer-img" src="assets/img/Newcomer.jpg" alt="Newcomer" onerror="this.style.display='none'">
       <div class="newcomer-info">
         <div class="newcomer-title">🌱 Newcomer — Community Tier</div>
         <div class="newcomer-note">Not an official NFT tier. Members with 1–4 sunrays are welcomed as Newcomers to the DAWN community. Keep participating to reach Trailblazer!</div>
@@ -931,7 +931,7 @@ function generateProfileCard() {
   // Preload logo then render card
   const logo = new Image();
   logo.crossOrigin = 'anonymous';
-  logo.src = 'logo.png';
+  logo.src = 'assets/img/logo.png';
 
   function renderCard(logoImg) {
     ctx.clearRect(0, 0, w, h);
