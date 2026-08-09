@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" />
+  <img src="https://img.shields.io/badge/license-source--available-blue.svg" alt="Source available license" />
   <img src="https://img.shields.io/badge/stack-vanilla%20HTML%2FCSS%2FJS-e34f26" alt="Vanilla HTML/CSS/JS" />
   <img src="https://img.shields.io/badge/dependencies-zero-2ea44f" alt="Zero dependencies" />
 </p>
@@ -48,4 +48,4 @@ data/weekly_winners.json   Weekly winners snapshot
 
 ## License
 
-[MIT](LICENSE)
+Source available. Read and audit freely. Using, copying, modifying, or hosting the code requires written permission. See [LICENSE](LICENSE).
