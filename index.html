@@ -28,6 +28,21 @@
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/light.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) { }
+    })();
+    function toggleTheme() {
+      var light = document.documentElement.getAttribute('data-theme') !== 'light';
+      if (light) document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) { }
+    }
+  </script>
   <base target="_blank">
 </head>
 
@@ -61,6 +76,15 @@
         </li>
       </ul>
       <div class="nav-right">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Switch theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
         <a href="https://magiceden.io/marketplace/gc9syubdmyfrulfbtbv2ke1hn5z9qszdxegtfbanutuc" target="_blank"
           rel="noopener" class="nft-btn">
           <svg viewBox="0 0 24 24" fill="currentColor">

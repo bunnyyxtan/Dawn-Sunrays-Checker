@@ -1,0 +1,245 @@
+/* ===== THEME TOGGLE (both themes) ===== */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .i-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .i-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .i-moon {
+  display: block;
+}
+
+/* ===== LIGHT THEME: morning paper, ink text, burnt-sun accent ===== */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fbf7f0;
+  --bg2: #ffffff;
+  --bg3: #f5eee3;
+  --orange: #bc4e09;
+  --orange-dim: #9a3f06;
+  --orange-bright: #f26a1b;
+  --white: #1f1812;
+  --muted: #6f6359;
+  --border: #ece3d5;
+  --border2: #ddd0bd;
+  --gold: #9a6f12;
+}
+
+[data-theme="light"] body::before {
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+}
+
+/* navigation */
+[data-theme="light"] nav {
+  background: rgba(251, 247, 240, 0.86);
+}
+
+@media (max-width: 900px) {
+  [data-theme="light"] .nav-links {
+    background: rgba(251, 247, 240, 0.98);
+  }
+}
+
+/* hero: one low sun behind the title, nothing else glows */
+[data-theme="light"] #hero::before {
+  background:
+    radial-gradient(ellipse 58% 52% at 50% -6%, rgba(255, 168, 82, 0.34) 0%, rgba(255, 205, 140, 0.16) 46%, transparent 76%);
+}
+
+[data-theme="light"] .search-box {
+  background: #fff;
+}
+
+[data-theme="light"] .hero-creator {
+  background: #fff;
+  border-color: var(--border2);
+  box-shadow: 0 1px 2px rgba(92, 56, 20, 0.05), 0 6px 18px -10px rgba(92, 56, 20, 0.16);
+}
+
+[data-theme="light"] .hero-creator:hover {
+  background: #fff;
+  border-color: var(--orange);
+  box-shadow: 0 8px 22px -10px rgba(188, 78, 9, 0.3);
+}
+
+[data-theme="light"] .hero-title .orange {
+  color: #e8590c;
+}
+
+[data-theme="light"] .hero-sub,
+[data-theme="light"] .section-sub,
+[data-theme="light"] .guide-text,
+[data-theme="light"] .footer-desc,
+[data-theme="light"] .tier-count,
+[data-theme="light"] .tier-user,
+[data-theme="light"] .newcomer-note,
+[data-theme="light"] .nav-creator-mobile {
+  color: var(--muted) !important;
+}
+
+[data-theme="light"] .footer-col a {
+  color: var(--muted);
+}
+
+[data-theme="light"] .footer-col a:hover {
+  color: var(--orange);
+}
+
+[data-theme="light"] .ww-cat-title,
+[data-theme="light"] #weekDateRange > div:first-child {
+  color: var(--white) !important;
+}
+
+[data-theme="light"] .verify-modal-tip strong {
+  color: var(--white);
+}
+
+[data-theme="light"] .live-sync-sep {
+  color: var(--border2);
+}
+
+[data-theme="light"] .live-sync-text {
+  color: #15803d;
+}
+
+/* rank medals readable on paper */
+[data-theme="light"] .lb-rank.top1 { color: #b7860b; }
+[data-theme="light"] .lb-rank.top2 { color: #7d8794; }
+[data-theme="light"] .lb-rank.top3 { color: #a8602a; }
+
+/* surfaces: white on paper with a warm, small shadow */
+[data-theme="light"] .lb-table-wrapper,
+[data-theme="light"] .tier-card,
+[data-theme="light"] .guide-card,
+[data-theme="light"] .result-card,
+[data-theme="light"] .search-box {
+  box-shadow: 0 1px 2px rgba(92, 56, 20, 0.05), 0 8px 24px -12px rgba(92, 56, 20, 0.12);
+}
+
+[data-theme="light"] .search-box:focus {
+  box-shadow: 0 0 0 4px rgba(242, 106, 27, 0.14), 0 8px 24px -12px rgba(92, 56, 20, 0.16);
+}
+
+[data-theme="light"] .guide-card:hover {
+  box-shadow: 0 1px 2px rgba(92, 56, 20, 0.06), 0 16px 32px -14px rgba(92, 56, 20, 0.2);
+}
+
+[data-theme="light"] .autocomplete-list,
+[data-theme="light"] .dawn-toast {
+  box-shadow: 0 16px 40px -12px rgba(92, 56, 20, 0.22);
+}
+
+[data-theme="light"] .ww-winner-tag:hover {
+  box-shadow: 0 4px 12px rgba(92, 56, 20, 0.12);
+}
+
+/* overlays */
+[data-theme="light"] .card-modal-overlay,
+[data-theme="light"] .verify-modal-overlay,
+[data-theme="light"] .tier-holders-overlay {
+  background: rgba(40, 28, 18, 0.5);
+}
+
+[data-theme="light"] .verify-docs-btn {
+  background: var(--bg3);
+  border-color: var(--border2);
+}
+
+[data-theme="light"] .verify-docs-btn:hover {
+  background: var(--border);
+}
+
+[data-theme="light"] .verify-event-link.disabled {
+  background: var(--bg3);
+}
+
+/* status colors need darker ink on light surfaces */
+[data-theme="light"] .dawn-toast-success {
+  color: #047857;
+}
+
+[data-theme="light"] .dawn-toast-warn {
+  color: #a16207;
+}
+
+/* theme toggle stays reachable on phones: sits left of the menu button */
+@media (max-width: 768px) {
+  .nav-right {
+    display: flex;
+    order: 1;
+    margin-left: auto;
+    margin-right: 10px;
+    gap: 0;
+  }
+
+  .nav-right .nft-btn {
+    display: none;
+  }
+
+  .nav-toggle {
+    order: 2;
+  }
+}
+
+/* hamburger lines stack vertically (they rendered as one bar) */
+@media (max-width: 768px) {
+  .nav-toggle {
+    flex-direction: column;
+  }
+}
+
+/* filled buttons: bright sun-orange, not the dark text-safe accent */
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .verify-data-btn,
+[data-theme="light"] .rc-share-btn.primary,
+[data-theme="light"] .page-btn.active {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #fff;
+}
+
+[data-theme="light"] .btn-primary:hover,
+[data-theme="light"] .verify-data-btn:hover,
+[data-theme="light"] .rc-share-btn.primary:hover {
+  background: #f97316;
+  border-color: #f97316;
+  box-shadow: 0 8px 20px -8px rgba(234, 88, 12, 0.5);
+}
